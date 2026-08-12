@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f0e8">
+    <title>WorkIt</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">A deliberate work stack</p>
+          <h1>workit<span class="brand-dot">.</span></h1>
+        </div>
+        <div class="header-status" aria-live="polite">
+          <span class="priority-chip" id="priority-chip">High Priority</span>
+          <span class="lock-chip" id="lock-chip" hidden>Lock In active</span>
+        </div>
+      </header>
+
+      <nav class="tab-list" aria-label="WorkIt sections" aria-keyshortcuts="Control+Tab Control+Shift+Tab" role="tablist">
+        <button class="tab is-active" id="tab-view" type="button" role="tab" aria-selected="true" aria-controls="panel-view" data-tab="view">View</button>
+        <button class="tab" id="tab-enter" type="button" role="tab" aria-selected="false" aria-controls="panel-enter" data-tab="enter">Enter</button>
+        <button class="tab" id="tab-all" type="button" role="tab" aria-selected="false" aria-controls="panel-all" data-tab="all">View All</button>
+        <button class="tab" id="tab-lock" type="button" role="tab" aria-selected="false" aria-controls="panel-lock" data-tab="lock">Lock In</button>
+        <button class="tab" id="tab-priority" type="button" role="tab" aria-selected="false" aria-controls="panel-priority" data-tab="priority">Priority</button>
+      </nav>
+
+      <main class="tab-panels">
+        <section class="tab-panel view-panel" id="panel-view" role="tabpanel" aria-labelledby="tab-view">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">The only thing that matters now</p>
+              <h2>Next up</h2>
+            </div>
+            <span class="position-label" id="position-label">Top of stack</span>
+          </div>
+
+          <div class="next-card" id="next-card">
+            <div class="next-card-marker">01</div>
+            <p class="next-task" id="next-task">Your stack is clear.</p>
+            <p class="empty-note" id="empty-note">Add a task from Enter when something needs your attention.</p>
+          </div>
+
+          <div class="view-actions">
+            <button class="button button-finish button-large" id="finish-button" type="button" disabled>
+              <span>Finish</span><span aria-hidden="true">↗</span>
+            </button>
+            <button class="button button-secondary" id="defer-button" type="button" disabled>
+              <span>Defer</span><span aria-hidden="true">↓</span>
+            </button>
+          </div>
+          <p class="inline-notice" id="view-lock-notice" hidden>Lock In is active, so High Priority is fixed and the next task cannot be deferred.</p>
+        </section>
+
+        <section class="tab-panel enter-panel" id="panel-enter" role="tabpanel" aria-labelledby="tab-enter" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Capture it before it escapes</p>
+              <h2>Add to stack</h2>
+            </div>
+          </div>
+
+          <label class="sr-only" for="task-input">Task</label>
+          <textarea id="task-input" maxlength="5000" placeholder="What needs doing?"></textarea>
+          <div class="shortcut-hint">
+            <span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> adds to bottom</span>
+            <span><kbd>Shift</kbd> + <kbd>Enter</kbd> adds to top</span>
+          </div>
+
+          <div class="enter-actions">
+            <button class="button button-secondary" id="enter-top-button" type="button">
+              <span>Enter Top</span><span aria-hidden="true">↑</span>
+            </button>
+            <button class="button button-secondary" id="enter-bottom-button" type="button">
+              <span>Enter Bottom</span><span aria-hidden="true">↓</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="tab-panel all-panel" id="panel-all" role="tabpanel" aria-labelledby="tab-all" hidden>
+          <label class="content-visibility-row" for="show-all-contents">
+            <input id="show-all-contents" type="checkbox" aria-controls="all-list">
+            <span class="custom-checkbox" aria-hidden="true"></span>
+            <span>
+              <strong>Show contents</strong>
+              <small>Tick to display the whole stack.</small>
+            </span>
+          </label>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Top to bottom</p>
+              <h2>Whole stack</h2>
+            </div>
+            <span class="drag-note" id="drag-note" hidden>Drag to reorder</span>
+          </div>
+          <div class="all-list" id="all-list" aria-live="polite" hidden></div>
+        </section>
+
+        <section class="tab-panel lock-panel" id="panel-lock" role="tabpanel" aria-labelledby="tab-lock" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Protect the plan</p>
+              <h2>Lock In</h2>
+            </div>
+          </div>
+
+          <div class="lock-explainer" id="lock-explainer">
+            <span class="lock-symbol" aria-hidden="true">◌</span>
+            <p>Lock In switches to High Priority, fixes it there, hides View All, and pauses deferring.</p>
+          </div>
+
+          <label class="field-label" for="lock-duration">Amount of Time</label>
+          <select id="lock-duration" class="duration-select">
+            <option value="" selected>Choose a duration</option>
+            <option value="1">1 day</option>
+            <option value="3">3 days</option>
+            <option value="5">5 days</option>
+            <option value="7">7 days</option>
+          </select>
+
+          <label class="confirmation-row" for="lock-confirmation">
+            <input id="lock-confirmation" type="checkbox">
+            <span class="custom-checkbox" aria-hidden="true"></span>
+            <span>Are you sure?</span>
+          </label>
+
+          <button class="button button-lock" id="lock-button" type="button" disabled>
+            <span>Lock In</span><span aria-hidden="true">→</span>
+          </button>
+
+          <p class="countdown" id="lock-countdown" aria-live="polite">No Lock In session is active.</p>
+        </section>
+
+        <section class="tab-panel priority-panel" id="panel-priority" role="tabpanel" aria-labelledby="tab-priority" hidden>
+          <label class="sr-only" for="priority-select">Priority</label>
+          <select id="priority-select" class="priority-select">
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
